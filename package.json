@@ -1,0 +1,33 @@
+{
+  "name": "poem-widget",
+  "private": true,
+  "version": "0.0.0",
+  "type": "commonjs",
+  "main": "dist-electron/main.js",
+  "build": {
+    "appId": "com.poetrywisdom.widget",
+    "productName": "Poetry & Wisdom",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "electron:dev": "tsc -p tsconfig.electron.json && concurrently -k \"npm run dev\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "tsc -p tsconfig.electron.json && vite build",
+    "start": "electron .",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5",
+    "wait-on": "^9.5.1"
+  }
+}
